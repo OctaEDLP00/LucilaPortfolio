@@ -1,0 +1,40 @@
+---
+import ContentSection from '../components/ContentSection.astro'
+import Section from '../components/Section.astro'
+import Title from '../components/Title.astro'
+import VideoCard from '../components/VideoCard.astro'
+import { VIDEOS_ACCESORIOS, VIDEOS_COMIDA, VIDEOS_INDUMENTARIA, VIDEOS_NAILS, VIDEOS_PELUQUERIA } from '../const/videos'
+---
+
+<Section id="contenido" class="flex flex-col py-10 px-5">
+  <ContentSection category="comida" class="flex flex-col justify-center items-center mt-16">
+    <Title>comida</Title>
+    <div class="flex items-center justify-center w-3/4 space-x-8">
+      {VIDEOS_COMIDA.map(video => <VideoCard {...video} />)}
+    </div>
+  </ContentSection>
+  <ContentSection category="indumentaria" class="flex flex-col justify-center items-center mt-16">
+    <Title>indumentaria</Title>
+    <div class="flex items-center justify-center w-3/4 space-x-8">
+      {VIDEOS_INDUMENTARIA.map(video => <VideoCard {...video} />)}
+    </div>
+  </ContentSection>
+  <ContentSection category="accesorios" class="flex flex-col justify-center items-center mt-16">
+    <Title>accesorios</Title>
+    <div class="flex items-center justify-center w-3/4 space-x-8">
+      {VIDEOS_ACCESORIOS.map(video => <VideoCard {...video} />)}
+    </div>
+  </ContentSection>
+  <ContentSection category="peluqueria" class="flex flex-col justify-center items-center mt-16">
+    <Title>peluqueria</Title>
+    <div class="flex items-center justify-center w-3/4 space-x-8">
+      {VIDEOS_PELUQUERIA.map(video => <VideoCard {...video} />)}
+    </div>
+  </ContentSection>
+  <ContentSection category="nails" class="flex flex-col justify-center items-center mt-16">
+    <Title>nails</Title>
+    <div class="flex items-center justify-center w-3/4 space-x-8">
+      {VIDEOS_NAILS.map(video => <VideoCard {...video} />)}
+    </div>
+  </ContentSection>
+</Section>

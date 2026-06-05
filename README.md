@@ -1,46 +1,23 @@
-# Astro Starter Kit: Basics
+1. Estructura y Navegación
+   Header pegajoso (Sticky Navbar): El menú actual se pierde al hacer scroll. Implementaría una navegación que te siga, permitiendo saltar entre secciones (Comida, Nails, Redes) sin volver arriba.
 
-```sh
-pnpm create astro@latest -- --template basics
-```
+Jerarquía Visual: El título "PORTFOLIO" es enorme pero no dice quién eres de entrada. Podrías integrar tu nombre y propuesta de valor de forma más compacta en el primer impacto visual.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+2. Optimización del Contenido
+   Contenedores de Video: Actualmente usas marcos de iPhone estáticos. Podrías usar un componente de Carousel o Grid interactivo con Tailwind CSS que permita previsualizar los videos al pasar el mouse (hover) o que se reproduzcan automáticamente en loop silencioso.
 
-## 🚀 Project Structure
+Categorización: Tienes muchas categorías verticales. Agruparlas en un sistema de Tabs (pestañas) ayudaría a reducir el largo total de la página (el "scroll infinito") y permitiría al cliente ver solo lo que le interesa.
 
-Inside of your Astro project, you'll see the following folders and files:
+3. Experiencia de Usuario (UX) y Accesibilidad
+   Legibilidad: El texto en la sección "POR QUÉ A MÍ" tiene un contraste algo bajo sobre el fondo y la tipografía es pequeña. Asegúrate de usar HTML semántico y roles ARIA para que sea accesible.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+Llamados a la Acción (CTA): El "LET'S WORK!!" del final es directo, pero podrías añadir botones de contacto (WhatsApp/Email) distribuidos estratégicamente después de cada sección importante de trabajos.
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+4. Stack Tecnológico Sugerido
+   Si decides migrar esto a un desarrollo propio para tener más control:
 
-## 🧞 Commands
+Framework: Astro sería ideal por su velocidad de carga en sitios con mucho contenido estático y su excelente manejo de imágenes.
 
-All commands are run from the root of the project, from a terminal:
+Estilos: Usar Tailwind CSS para gestionar las grillas de los videos y asegurar que sea 100% responsivo.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Performance: Implementar lazy loading para todos los videos y galerías. No querrás que el usuario descargue 20 videos al mismo tiempo apenas entra.

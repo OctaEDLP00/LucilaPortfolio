@@ -1,0 +1,15 @@
+---
+interface Props {
+  text: string
+  to: string
+}
+---
+
+<li>
+  <a class="uppercase group text-black transition-all duration-300 ease-in-out" href={Astro.props.to}>
+    <span
+      class="bg-bottom-left bg-linear-to-r from-black to-black bg-size-[0%_2px] bg-no-repeat group-hover:bg-size-[100%_2px] transition-all duration-500 ease-out"
+      >{Astro.props.text}</span
+    >
+  </a>
+</li>

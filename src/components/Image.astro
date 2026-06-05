@@ -1,0 +1,19 @@
+---
+import type { JSX } from 'astro/jsx-runtime'
+
+interface Props {
+  src: string
+  width: JSX.IntrinsicElements['img']['width']
+  height: JSX.IntrinsicElements['img']['height']
+  alt: string
+}
+---
+
+<img
+  src={Astro.props.src}
+  class="aspect-square w-full object-cover hover:scale-105 hover:grayscale-0 grayscale-100 duration-300 hover:transition-transform"
+  width={Astro.props.width}
+  height={Astro.props.height}
+  loading="lazy"
+  alt={Astro.props.alt}
+/>

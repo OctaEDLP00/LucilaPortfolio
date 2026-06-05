@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+@import 'tailwind-animations';
+
+@theme {
+  --font-sweet-apricot: 'Sweet Apricot', cursive;
+  --font-archivo-narrow: 'Archivo Narrow', sans-serif;
+  --font-bebas-neue: 'Bebas Neue', cursive;
+
+  --text-10xl: 9rem; /* 144px */
+  --text-10xl--line-height: 1;
+
+  --text-11xl: 10rem; /* 160px */
+  --text-11xl--line-height: 1;
+
+  --text-12xl: 11rem; /* 176px */
+  --text-12xl--line-height: 1;
+
+  --text-13xl: 12rem; /* 192px */
+  --text-13xl--line-height: 1;
+
+  --text-14xl: 13rem; /* 208px */
+  --text-14xl--line-height: 1;
+
+  --text-15xl: 14rem; /* 224px */
+  --text-15xl--line-height: 1;
+
+  --text-16xl: 15rem; /* 240px */
+  --text-16xl--line-height: 1;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+a {
+  font-family: var(--font-bebas-neue);
+}
+
+@font-face {
+  font-family: 'Sweet Apricot';
+  src:
+    url('/assets/fonts/Sweet Apricot.woff2') format('woff2'),
+    url('/assets/fonts/Sweet Apricot.woff') format('woff'),
+    url('/assets/fonts/Sweet Apricot.ttf') format('truetype'),
+    url('/assets/fonts/Sweet Apricot.otf') format('otf');
+  font-weight: normal;
+  font-style: normal;
+}

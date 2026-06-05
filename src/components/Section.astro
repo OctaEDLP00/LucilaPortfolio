@@ -1,0 +1,10 @@
+---
+interface Props {
+  id?: string
+  class?: string
+}
+---
+
+<section id={Astro.props.id} class={Astro.props.class}>
+  <slot />
+</section>

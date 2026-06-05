@@ -1,0 +1,114 @@
+---
+interface Props {
+  videoUrl: string
+  category: string
+  type?: VideoTypeMIME
+  volume?: number
+  tracks: Array<Track>
+}
+
+const { videoUrl, category, volume, type, tracks } = Astro.props
+---
+
+<video-card {videoUrl} {category} {volume} {type}>
+	{
+		tracks.length > 0 && tracks.map(({ src, srclang, label }) => (
+			<track {src} kind='captions' {srclang} {label}></track>
+		))
+	}
+</video-card>
+
+<script>
+  import stylesText from './VideoCard.css?raw'
+
+  class PortfolioVideoCard extends HTMLElement {
+    static styles = new CSSStyleSheet()
+    private video: HTMLVideoElement | null = null
+    private volume: number = 0.5
+    private category: Category | null = null
+    private url: string | null = null
+    private trackUrl: string | null = null
+    private srcLang: 'es' | 'en' | null = null
+    private type: VideoTypeMIME | null = null
+
+    constructor() {
+      super()
+      this.attachShadow({ mode: 'open' })
+      PortfolioVideoCard.styles.replaceSync(stylesText)
+      this.shadowRoot!.adoptedStyleSheets = [PortfolioVideoCard.styles]
+    }
+
+    static get observedAttributes(): Array<string> {
+      return ['videoUrl', 'category', 'volume', 'type']
+    }
+
+    connectedCallback() {
+      if (!this.shadowRoot) return
+
+      this.video = this.shadowRoot.querySelector('video')
+
+      this.category = (this.getAttribute('category') as Category) || 'comida'
+      this.url = this.getAttribute('videoUrl') || ''
+      this.volume = Number(this.getAttribute('volume')) || 0.5
+      this.type = (this.getAttribute('type') as VideoTypeMIME) ?? 'video/mp4'
+
+      this.render()
+      this.setupEventListeners()
+    }
+
+    attributeChangedCallback(): void {
+      this.render()
+    }
+
+    /**
+     * Handles the mouse over event to play the video.
+     * @param {HTMLVideoElement} video - The target video element.
+     */
+    private async onMouseOver(video: HTMLVideoElement): Promise<void> {
+      video.volume = this.volume
+      try {
+        await video.play()
+      } catch (err) {
+        console.warn('Video playback interrupted or blocked:', err)
+      }
+    }
+
+    /**
+     * Handles the mouse out event to reset the video.
+     * @param {HTMLVideoElement} video - The target video element.
+     */
+    private onMouseOut(video: HTMLVideoElement): void {
+      video.pause()
+      video.currentTime = 0
+    }
+
+    private setupEventListeners(): void {
+      this.video = this.shadowRoot?.querySelector('video') || null
+
+      if (this.video !== null) {
+        this.video.addEventListener('mouseover', () => this.onMouseOver(this.video!))
+        this.video.addEventListener('mouseout', () => this.onMouseOut(this.video!))
+      }
+    }
+
+    render() {
+      const lang = this.srcLang == 'es' ? 'spanish_captions' : 'english_captions'
+
+      this.shadowRoot!.innerHTML = /* html */ `
+        <div class="video-container">
+          <video loading="lazy" playsinline>
+						<source src="${this.url}" type="${this.type}">
+						<slot></slot>
+					</video>
+          <div class="overlay">
+            <span class="category-label">${this.category}</span>
+          </div>
+        </div>
+      `
+    }
+  }
+
+  if (!customElements.get('video-card')) {
+    customElements.define('video-card', PortfolioVideoCard)
+  }
+</script>

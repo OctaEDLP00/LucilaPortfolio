@@ -1,0 +1,42 @@
+---
+import Section from '../components/Section.astro'
+---
+
+<Section id="por-que-a-mi" class="grid grid-cols-2 py-10 px-5">
+  <section class="w-full flex flex-col items-center justify-evenly">
+    <h2 class="uppercase text-8xl md:text-12xl">por qué a mi?</h2>
+    <div class="mx-auto flex flex-col space-y-6 text-6xl prose font-sweet-apricot -rotate-3">
+      <p>
+        Porque creo contenido real, cuidado y pensado estratégicamente para que tu marca se vea y se sienta increíble.
+        Me apasiona comunicar, contar historias y mostrar productos de forma natural, estética y auténtica.
+      </p>
+      <p>
+        Trabajo con creatividad, profesionalismo y enfoque en resultados. Si queres que tu contenido atraiga, conecte y
+        convierta... soy la indicada.
+      </p>
+    </div>
+  </section>
+  <section class="flex relative">
+    <img
+      id="image"
+      src="/assets/images/luu_del_fabro_4.webp"
+      class="object-cover size-full"
+      width="1499"
+      height="1000"
+      loading="lazy"
+      alt=""
+    />
+  </section>
+</Section>
+
+<style>
+  #image {
+    mask-image: linear-gradient(
+      to bottom,
+      black 0%,
+      black 78%,
+      color-mix(in srgb, black 60%, transparent) 90%,
+      transparent 100%
+    );
+  }
+</style>

@@ -1,0 +1,10 @@
+---
+interface Props {
+  category: 'comida' | 'indumentaria' | 'accesorios' | 'peluqueria' | 'nails'
+  class?: string
+}
+---
+
+<section class={Astro.props.class} data-section={Astro.props.category}>
+  <slot />
+</section>

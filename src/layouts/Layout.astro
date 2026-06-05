@@ -1,23 +1,31 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import { Font } from 'astro:assets'
+import Footer from '../components/Footer.astro'
+import Nav from '../components/Nav.astro'
+import '../styles/globals.css'
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+interface Props {
+  title?: string
+  description?: string
+}
+
+const { title = 'Lucila del Fabro | Portfolio', description = '' } = Astro.props
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <Font cssVariable="--font-archivo-narrow" />
+    <Font cssVariable="--font-bebas-neue" />
+  </head>
+  <body class="grid min-h-dvh grid-rows-[auto_1fr_auto] w-full relative">
+    <Nav />
+    <slot />
+    <Footer />
+  </body>
+</html>

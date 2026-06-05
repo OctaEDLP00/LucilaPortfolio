@@ -1,17 +1,41 @@
 {
-  "name": "lucila-portfolio-astro",
-  "type": "module",
-  "version": "0.0.1",
-  "engines": {
-    "node": ">=22.12.0"
-  },
-  "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
-  },
   "dependencies": {
-    "astro": "^6.2.2"
-  }
+    "@tailwindcss/typography": "^0.5.19",
+    "@tailwindcss/vite": "4.3.0",
+    "astro": "6.3.3",
+    "tailwind-animations": "1.0.1",
+    "tailwindcss": "4.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@stylistic/eslint-plugin": "5.10.0",
+    "@types/eslint": "9.6.1",
+    "@types/node": "25.8.0",
+    "@typescript-eslint/eslint-plugin": "8.59.3",
+    "@typescript-eslint/parser": "8.59.3",
+    "astro-eslint-parser": "1.4.0",
+    "eslint": "10.4.0",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-astro": "1.7.0",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "globals": "17.6.0",
+    "prettier": "3.8.3",
+    "prettier-plugin-astro": "0.14.1",
+    "prettier-plugin-tailwindcss": "0.8.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.59.3"
+  },
+  "name": "lucila-portfolio-astro",
+  "scripts": {
+    "astro": "astro",
+    "build": "astro build",
+    "dev": "astro dev",
+    "format": "prettier --write \"src/**/*.ts\" \"*.{js,ts,json,md}\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"*.{js,ts,json,md}\"",
+    "lint": "eslint **/*.ts",
+    "lint:fix": "eslint **/*.ts --fix",
+    "preview": "astro preview"
+  },
+  "type": "module",
+  "version": "0.0.1"
 }
